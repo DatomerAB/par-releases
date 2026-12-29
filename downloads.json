@@ -47,16 +47,16 @@
     ],
     "macos-arm64": [
       {
+        "name": "Par_0.1.9-beta.2026122802_aarch64.dmg",
+        "sha256": "71793613976bf1922d4536f3442d07d4bccdc4a3df63b3ad36f24927c5b0fb4e",
+        "tag": "v0.1.9-beta.2026122802",
+        "url": "https://github.com/DatomerAB/par-releases/releases/download/v0.1.9-beta.2026122802/Par_0.1.9-beta.2026122802_aarch64.dmg"
+      },
+      {
         "name": "Par_0.1.9-beta.2026122801_aarch64.dmg",
         "sha256": "b5c9cad691202c14a44be67f3b7e83e80e0238918f40b7cf09bac96a78af8744",
         "tag": "v0.1.9-beta.2026122801",
         "url": "https://github.com/DatomerAB/par-releases/releases/download/v0.1.9-beta.2026122801/Par_0.1.9-beta.2026122801_aarch64.dmg"
-      },
-      {
-        "name": "Par_0.1.9-beta.2026101602_aarch64.dmg",
-        "sha256": "9112c2ad4aa0cb030d3e9ee7a5c7fa7cd1f12c7425bf5f2a0551e5c76eed77df",
-        "tag": "v0.1.9-beta.2026101602",
-        "url": "https://github.com/DatomerAB/par-releases/releases/download/v0.1.9-beta.2026101602/Par_0.1.9-beta.2026101602_aarch64.dmg"
       }
     ],
     "windows-x64-cpu": [
@@ -74,6 +74,6 @@
       }
     ]
   },
-  "revision": "4fc933f31e40cca07e033def5b35901efe6db4c29761514965dd5339ffccaba4",
+  "revision": "11c58e5c72da334d6b1e3d3d18b20ad902cb6a03f12f1db57dd57cf7fd4af444",
   "schema_version": 1
 }
