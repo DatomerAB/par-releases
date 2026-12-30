@@ -61,19 +61,19 @@
     ],
     "windows-x64-cpu": [
       {
+        "name": "Par_0.1.9-beta.2026122902_x64-setup-cpu.exe",
+        "sha256": "427838f6aa653c0f4ffc783690c1679c5bbe00946c6ad40fee3c377eca556f53",
+        "tag": "v0.1.9-beta.2026122902",
+        "url": "https://github.com/DatomerAB/par-releases/releases/download/v0.1.9-beta.2026122902/Par_0.1.9-beta.2026122902_x64-setup-cpu.exe"
+      },
+      {
         "name": "Par_0.1.9-beta.2026122802_x64-setup-cpu.exe",
         "sha256": "ba0d8a143e6f092b5cc1ad2fd34b35cbe3607658b25b153d504b328844e7ae4a",
         "tag": "v0.1.9-beta.2026122802",
         "url": "https://github.com/DatomerAB/par-releases/releases/download/v0.1.9-beta.2026122802/Par_0.1.9-beta.2026122802_x64-setup-cpu.exe"
-      },
-      {
-        "name": "Par_0.1.9-beta.2026101602_x64-setup-cpu.exe",
-        "sha256": "dbc2d0eb1e9425f76d4690a51dff7a653b01026af1c97fceab2f248216fab2d4",
-        "tag": "v0.1.9-beta.2026101602",
-        "url": "https://github.com/DatomerAB/par-releases/releases/download/v0.1.9-beta.2026101602/Par_0.1.9-beta.2026101602_x64-setup-cpu.exe"
       }
     ]
   },
-  "revision": "01af9de4a7ab3c283a5e1900e770430880efa49528d30c0b567ed82c1c0d9417",
+  "revision": "f4235b36f72b952d90bb2135a6ee43b2257ea00c1d66d3fa4caac897eb0ea642",
   "schema_version": 1
 }

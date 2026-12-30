@@ -6,6 +6,10 @@
     "darwin-aarch64": {
       "url": "https://github.com/DatomerAB/par-releases/releases/download/v0.1.9-beta.2026122902/Par.app.tar.gz",
       "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTc210ZllxUUhhaGJNeWt2bjRXeWIrMUs3dGNzelVCYllmbVUxY2xpNTNTb3RpOTNuUTE1UGtBMFpsRm1qcms2ZG5aOFNLUjNrSHBSWUtGUHdLVTFMRkh6Y2R3aDFtM0FnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NjIxMTY0CWZpbGU6UMOkci5hcHAudGFyLmd6CmUvTGlzR0s4WUIxbmdJLzFEMTUyZXhJMit4Q2lqbElaRmo4RGVTRTRwdGMrV1UrQ3lVNmY1eEM2M1JpOGt6bTVQVlhRYnZVMWxFaGlVeDVKL1lheUNRPT0K"
+    },
+    "windows-x86_64": {
+      "url": "https://github.com/DatomerAB/par-releases/releases/download/v0.1.9-beta.2026122902/Par_0.1.9-beta.2026122902_x64-setup-cpu.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTc210ZllxUUhhaGJ6UC9FcEFQbVFMWFBlcGRXd1h0RDN2QUZyN01ES1B1ODZPcStDRUY2c0tua25NRmlCWUJjdk9EQm9ER1drVlVBN0dIVU1ieHMxRXVJVkc4aVd6VGdNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NjIyOTAzCWZpbGU6UMOkcl8wLjEuOS1iZXRhLjIwMjYxMjI5MDJfeDY0LXNldHVwLmV4ZQo3dGNZZTFBcjFUZHhFc3Jic1ZwNlZHNnBMc25FclZkbzdvRFRnZmExd1duam1DNDFkV3RVRDlkdlBJWktzQUE0ak9ldzJOK2FwRCtiZmpjVURVcVJBZz09Cg=="
     }
   }
 }
