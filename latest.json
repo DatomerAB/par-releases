@@ -1,15 +1,11 @@
 {
-  "version": "0.1.9-beta.2026123002",
-  "pub_date": "2026-12-30T23:43:17.078507Z",
-  "notes": "## What\u2019s new in P\u00e4r v0.1.9-beta.2026123002\n\n### Changed\n\n- The chat model list also leaves out Ollama models too large for this computer. Models\n  on a team server are not filtered.\n\n## Download & Getting Started\n- [Download P\u00e4r v0.1.9-beta.2026123002 for macOS](https://datomer.eu/#download)\n- [Beta Download & Setup Guide](https://datomer.eu/get-started)",
+  "version": "0.1.9-beta.2026123101",
+  "pub_date": "2026-12-31T07:06:13.054726Z",
+  "notes": "## What\u2019s new in P\u00e4r v0.1.9-beta.2026123101\n\n### Removed\n\n- Three Qwen2.5 Coder models that are base models rather than chat models, and answered\n  chat questions badly: 1.5B Q8, 7B Q4 and 7B Q8. The Instruct versions of Coder 1.5B\n  and 7B Q8 remain. Files already downloaded are kept. An existing install drops them\n  from its list after Settings \u2192 Model catalog \u2192 Check now.\n\n### Fixed\n\n- Auto mode no longer hands coding, reasoning or writing to a very small model just because\n  it lists your language, including after a thumbs-down.\n- A model file added by hand is judged by its size, so one too large for this computer is\n  no longer offered.\n- The default background model is chosen from models that fit this computer.\n\n## Download & Getting Started\n- [Download P\u00e4r v0.1.9-beta.2026123101 for macOS](https://datomer.eu/#download)\n- [Beta Download & Setup Guide](https://datomer.eu/get-started)",
   "platforms": {
     "darwin-aarch64": {
-      "url": "https://github.com/DatomerAB/par-releases/releases/download/v0.1.9-beta.2026123002/Par.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTc210ZllxUUhhaFg3ZDQxdXk5VWtIZmlVN2o1NExnRkZuNjRrZ1Ztb00xVXNBWTlwWlBnQWtTOGZ6UE54d29BR2xUbU5iODdXaFV5MEJmR25zTDYxU0NCU0JPVThGUUFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NjczMjI2CWZpbGU6UMOkci5hcHAudGFyLmd6CkxhWHBnTGZxRk9vRmZ6aGs4eXdxbGJOZmphVnltdTRlS1FDRzFQbjZVejRXZTFDT0RtZTVLVW9iVVVPR2RwSnZ1ZGRZcWFQUDVjazNxT0tXQXRsQ0JRPT0K"
-    },
-    "windows-x86_64": {
-      "url": "https://github.com/DatomerAB/par-releases/releases/download/v0.1.9-beta.2026123002/Par_0.1.9-beta.2026123002_x64-setup-cpu.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTc210ZllxUUhhaFFuRWlCd0h2MW11VXdaVmR2YXd3NkYzTHBVRFMrNDg0RE9vUTBSVER0Tko3Z3QzRmIvbkdUTVR0UUozSzhDWUp6NDZxbEE4eVJwNXRxamYrdTRKckFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4Njc0NTkxCWZpbGU6UMOkcl8wLjEuOS1iZXRhLjIwMjYxMjMwMDJfeDY0LXNldHVwLmV4ZQpJWWpFeVg3WFpObTlJV20rMndSVGErZXZsRXpSV3FETDE4Mzl4UUdUcDRnQVVBdWx0bXE2czZQc1VHek5kQXFHamo3ZFlHdThROElCcW0ySFJFV09Ddz09Cg=="
+      "url": "https://github.com/DatomerAB/par-releases/releases/download/v0.1.9-beta.2026123101/Par.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTc210ZllxUUhhaGR0d3p6VzhPRXRBQ3p0Y0lRa3lZT0lLMjB1ZWYvY091TDRQZ05lT3RIWFhEM1Bxbm11eFE0UnFVbjB2eVV3cjAyTWduWG5WcmpPNGkvWStVbFptckFvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4Njk5ODk3CWZpbGU6UMOkci5hcHAudGFyLmd6Cm1aZVJsa2xPTzNJVWc4dlFhNG9Gamlhc0kwc0g1MGt3dnpQdnRJd1BFd3U5dGZ3djN3Z1BONzM0Vk9TdmhhWEtxMkFYMUlOVm1Bd25xU3VGZnFMUEFRPT0K"
     }
   }
 }
