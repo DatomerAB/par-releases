@@ -21,6 +21,9 @@ on:
       controller_labels:
         type: string
         default: '["self-hosted","macOS","ARM64","par"]'
+      hosted_controller:
+        type: boolean
+        default: false
     secrets:
       runner_check_token:
         required: false
@@ -54,13 +57,17 @@ on:
       controller_labels:
         type: string
         default: '["self-hosted","macOS","ARM64","par"]'
+      hosted_controller:
+        description: Use GitHub-hosted runners for availability checks
+        type: boolean
+        default: false
 
 permissions:
   actions: read
 
 jobs:
   bootstrap:
-    runs-on: ${{ (inputs.runner_preference == 'github-hosted' || (github.event.pull_request.head.repo.full_name != '' && github.event.pull_request.head.repo.full_name != github.repository) || (github.event.workflow_run.head_repository.full_name != '' && github.event.workflow_run.head_repository.full_name != github.repository)) && 'ubuntu-latest' || fromJSON(inputs.controller_labels) }}
+    runs-on: ${{ inputs.hosted_controller && 'ubuntu-slim' || (inputs.runner_preference == 'github-hosted' || (github.event.pull_request.head.repo.full_name != '' && github.event.pull_request.head.repo.full_name != github.repository) || (github.event.workflow_run.head_repository.full_name != '' && github.event.workflow_run.head_repository.full_name != github.repository)) && 'ubuntu-latest' || fromJSON(inputs.controller_labels) }}
     timeout-minutes: 2
     outputs:
       selector_runs_on: ${{ steps.choose.outputs.selector_runs_on }}
@@ -78,6 +85,7 @@ jobs:
           WAIT_MINUTES: ${{ inputs.wait_minutes }}
           CONTROLLER_LABELS: ${{ inputs.controller_labels }}
           CONTROLLER_KIND: ${{ runner.environment }}
+          HOSTED_CONTROLLER: ${{ inputs.hosted_controller }}
           RUNNER_CHECK_TOKEN: ${{ secrets.runner_check_token }}
           IS_FORK_PULL_REQUEST: ${{ (github.event.pull_request.head.repo.full_name != '' && github.event.pull_request.head.repo.full_name != github.repository) || (github.event.workflow_run.head_repository.full_name != '' && github.event.workflow_run.head_repository.full_name != github.repository) }}
         with:
@@ -128,7 +136,10 @@ jobs:
               if (bootstrap) {
                 const keepController = env.CONTROLLER_KIND === 'self-hosted' &&
                   preference === 'self-hosted-preferred' && env.IS_FORK_PULL_REQUEST !== 'true';
-                core.setOutput('selector_runs_on', keepController ? env.CONTROLLER_LABELS :
+                const hostedController = env.HOSTED_CONTROLLER === 'true';
+                // ubuntu-slim jobs are limited to 15 minutes.
+                const hostedSelector = wait > 14 ? '"ubuntu-latest"' : '"ubuntu-slim"';
+                core.setOutput('selector_runs_on', hostedController ? hostedSelector : keepController ? env.CONTROLLER_LABELS :
                   kind === 'self-hosted' ? runsOn : '"ubuntu-latest"');
                 core.setOutput('scan_status', status);
               }

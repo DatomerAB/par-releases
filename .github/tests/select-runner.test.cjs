@@ -82,6 +82,26 @@ test('bootstrap is brief when runner is busy', async () => {
   assert.equal(result.elapsed, 0);
 });
 
+for (const [wait, expected] of [['0', 'ubuntu-slim'], ['14', 'ubuntu-slim'], ['15', 'ubuntu-latest'], ['30', 'ubuntu-latest']]) {
+  test(`hosted controller keeps selection hosted for a ${wait}-minute wait`, async () => {
+    for (const busy of [false, true]) {
+      const result = await run({ HOSTED_CONTROLLER: 'true', WAIT_MINUTES: wait },
+        [{ runners: [runner(busy)], total_count: 1 }]);
+      assert.equal(JSON.parse(result.output.selector_runs_on), expected);
+      assert.equal(result.output.scan_status, busy ? 'unavailable' : 'available');
+    }
+  });
+}
+
+test('hosted controller does not change fork and lookup failure safeguards', async () => {
+  for (const overrides of [{ IS_FORK_PULL_REQUEST: 'true' }, { RUNNER_CHECK_TOKEN: '' }]) {
+    const result = await run({ HOSTED_CONTROLLER: 'true', WAIT_MINUTES: '0', ...overrides });
+    assert.equal(result.output.runner_kind, 'github-hosted');
+    assert.equal(JSON.parse(result.output.selector_runs_on), 'ubuntu-slim');
+    assert.equal(result.calls, 0);
+  }
+});
+
 test('selector does not wait for its own occupied runner', async () => {
   const result = await run({ PHASE: 'select', CONTROLLER_KIND: 'self-hosted', SCAN_STATUS: 'available' });
   assert.equal(result.output.runner_kind, 'self-hosted');
@@ -143,6 +163,7 @@ test('trusted bootstrap is not unconditionally assigned a hosted runner', () => 
   const bootstrapRunner = workflow.jobs.bootstrap['runs-on'];
   assert.match(bootstrapRunner, /fromJSON\(inputs.controller_labels\)/);
   assert.match(bootstrapRunner, /inputs.runner_preference == 'github-hosted'/);
+  assert.match(bootstrapRunner, /inputs.hosted_controller && 'ubuntu-slim'/);
   assert.match(bootstrapRunner, /workflow_run.head_repository.full_name/);
 });
 
