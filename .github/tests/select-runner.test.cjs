@@ -20,6 +20,7 @@ async function run(overrides = {}, pages = [{ runners: [], total_count: 0 }], ap
   let calls = 0;
   let orgCalls = 0;
   const output = {};
+  const warnings = [];
   const env = {
     PHASE: 'bootstrap', RUNNER_PREFERENCE: 'self-hosted-preferred',
     SELF_HOSTED_LABELS: '["self-hosted","macOS","ARM64"]',
@@ -29,7 +30,8 @@ async function run(overrides = {}, pages = [{ runners: [], total_count: 0 }], ap
     CONTROLLER_LABELS: '["self-hosted","macOS","ARM64","par"]',
     ...overrides
   };
-  await execute({ setOutput: (key, value) => { output[key] = value; }, notice: () => {} },
+  await execute({ setOutput: (key, value) => { output[key] = value; }, notice: () => {},
+    warning: message => warnings.push(message) },
     { rest: { actions: {
       listSelfHostedRunnersForRepo: async request => {
         assert.ok(request.request.timeout > 0 && request.request.timeout <= 10000);
@@ -51,7 +53,7 @@ async function run(overrides = {}, pages = [{ runners: [], total_count: 0 }], ap
     } } }, { repo: { owner: 'DatomerAB', repo: 'caller' } }, { env },
     { now: () => elapsed }, { now: () => elapsed },
     (callback, delay) => { elapsed += delay; callback(); });
-  return { output, elapsed, calls, orgCalls };
+  return { output, elapsed, calls, orgCalls, warnings };
 }
 
 test('bootstrap chooses idle self-hosted selector with case-insensitive labels', async () => {
@@ -212,9 +214,11 @@ test('API denial uses explicit fallback without polling', async () => {
 });
 
 test('organization runner API denial uses explicit hosted fallback', async () => {
-  const result = await run({}, undefined, 0, 0, [new Error('403')]);
+  const error = Object.assign(new Error('403'), { status: 403 });
+  const result = await run({}, undefined, 0, 0, [error]);
   assert.equal(result.output.runner_kind, 'github-hosted');
   assert.match(result.output.reason, /verified/);
+  assert.deepEqual(result.warnings, ['Could not query self-hosted runner availability (HTTP 403).']);
   assert.equal(result.calls, 1);
   assert.equal(result.orgCalls, 1);
 });

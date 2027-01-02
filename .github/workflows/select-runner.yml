@@ -202,7 +202,9 @@ jobs:
                 await new Promise(resolve => setTimeout(resolve, Math.min(10000, remaining)));
               }
               emit('github-hosted', 'unavailable');
-            } catch {
+            } catch (error) {
+              const status = Number.isInteger(error?.status) ? ` (HTTP ${error.status})` : '';
+              core.warning(`Could not query self-hosted runner availability${status}.`);
               emit('github-hosted', 'lookup-failed');
             }
 
