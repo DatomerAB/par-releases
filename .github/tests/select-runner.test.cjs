@@ -20,6 +20,7 @@ async function run(overrides = {}, pages = [{ runners: [], total_count: 0 }], ap
   let calls = 0;
   let orgCalls = 0;
   const output = {};
+  const warnings = [];
   const env = {
     PHASE: 'bootstrap', RUNNER_PREFERENCE: 'self-hosted-preferred',
     SELF_HOSTED_LABELS: '["self-hosted","macOS","ARM64"]',
@@ -29,7 +30,8 @@ async function run(overrides = {}, pages = [{ runners: [], total_count: 0 }], ap
     CONTROLLER_LABELS: '["self-hosted","macOS","ARM64","par"]',
     ...overrides
   };
-  await execute({ setOutput: (key, value) => { output[key] = value; }, notice: () => {} },
+  await execute({ setOutput: (key, value) => { output[key] = value; }, notice: () => {},
+    warning: message => warnings.push(message) },
     { rest: { actions: {
       listSelfHostedRunnersForRepo: async request => {
         assert.ok(request.request.timeout > 0 && request.request.timeout <= 10000);
@@ -51,7 +53,7 @@ async function run(overrides = {}, pages = [{ runners: [], total_count: 0 }], ap
     } } }, { repo: { owner: 'DatomerAB', repo: 'caller' } }, { env },
     { now: () => elapsed }, { now: () => elapsed },
     (callback, delay) => { elapsed += delay; callback(); });
-  return { output, elapsed, calls, orgCalls };
+  return { output, elapsed, calls, orgCalls, warnings };
 }
 
 test('bootstrap chooses idle self-hosted selector with case-insensitive labels', async () => {
@@ -80,6 +82,26 @@ test('bootstrap is brief when runner is busy', async () => {
   assert.equal(result.output.selector_runs_on, '"ubuntu-latest"');
   assert.equal(result.calls, 1);
   assert.equal(result.elapsed, 0);
+});
+
+for (const [wait, expected] of [['0', 'ubuntu-slim'], ['14', 'ubuntu-slim'], ['15', 'ubuntu-latest'], ['30', 'ubuntu-latest']]) {
+  test(`hosted controller keeps selection hosted for a ${wait}-minute wait`, async () => {
+    for (const busy of [false, true]) {
+      const result = await run({ HOSTED_CONTROLLER: 'true', WAIT_MINUTES: wait },
+        [{ runners: [runner(busy)], total_count: 1 }]);
+      assert.equal(JSON.parse(result.output.selector_runs_on), expected);
+      assert.equal(result.output.scan_status, busy ? 'unavailable' : 'available');
+    }
+  });
+}
+
+test('hosted controller does not change fork and lookup failure safeguards', async () => {
+  for (const overrides of [{ IS_FORK_PULL_REQUEST: 'true' }, { RUNNER_CHECK_TOKEN: '' }]) {
+    const result = await run({ HOSTED_CONTROLLER: 'true', WAIT_MINUTES: '0', ...overrides });
+    assert.equal(result.output.runner_kind, 'github-hosted');
+    assert.equal(JSON.parse(result.output.selector_runs_on), 'ubuntu-slim');
+    assert.equal(result.calls, 0);
+  }
 });
 
 test('selector does not wait for its own occupied runner', async () => {
@@ -143,6 +165,7 @@ test('trusted bootstrap is not unconditionally assigned a hosted runner', () => 
   const bootstrapRunner = workflow.jobs.bootstrap['runs-on'];
   assert.match(bootstrapRunner, /fromJSON\(inputs.controller_labels\)/);
   assert.match(bootstrapRunner, /inputs.runner_preference == 'github-hosted'/);
+  assert.match(bootstrapRunner, /inputs.hosted_controller && 'ubuntu-slim'/);
   assert.match(bootstrapRunner, /workflow_run.head_repository.full_name/);
 });
 
@@ -191,9 +214,11 @@ test('API denial uses explicit fallback without polling', async () => {
 });
 
 test('organization runner API denial uses explicit hosted fallback', async () => {
-  const result = await run({}, undefined, 0, 0, [new Error('403')]);
+  const error = Object.assign(new Error('403'), { status: 403 });
+  const result = await run({}, undefined, 0, 0, [error]);
   assert.equal(result.output.runner_kind, 'github-hosted');
   assert.match(result.output.reason, /verified/);
+  assert.deepEqual(result.warnings, ['Could not query organization self-hosted runner availability (HTTP 403).']);
   assert.equal(result.calls, 1);
   assert.equal(result.orgCalls, 1);
 });
