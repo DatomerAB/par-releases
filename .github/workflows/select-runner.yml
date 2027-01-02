@@ -186,10 +186,13 @@ jobs:
               }
               throw new Error('Runner pagination limit exceeded');
             };
+            let lookupScope = 'repository';
             const available = async () => {
+              lookupScope = 'repository';
               const repositoryAvailable = await scan(
                 request => github.rest.actions.listSelfHostedRunnersForRepo(request), context.repo);
               if (repositoryAvailable) return true;
+              lookupScope = 'organization';
               return scan(request => github.rest.actions.listSelfHostedRunnersForOrg(request),
                 { org: context.repo.owner });
             };
@@ -204,7 +207,7 @@ jobs:
               emit('github-hosted', 'unavailable');
             } catch (error) {
               const status = Number.isInteger(error?.status) ? ` (HTTP ${error.status})` : '';
-              core.warning(`Could not query self-hosted runner availability${status}.`);
+              core.warning(`Could not query ${lookupScope} self-hosted runner availability${status}.`);
               emit('github-hosted', 'lookup-failed');
             }
 

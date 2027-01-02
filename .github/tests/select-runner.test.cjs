@@ -218,7 +218,7 @@ test('organization runner API denial uses explicit hosted fallback', async () =>
   const result = await run({}, undefined, 0, 0, [error]);
   assert.equal(result.output.runner_kind, 'github-hosted');
   assert.match(result.output.reason, /verified/);
-  assert.deepEqual(result.warnings, ['Could not query self-hosted runner availability (HTTP 403).']);
+  assert.deepEqual(result.warnings, ['Could not query organization self-hosted runner availability (HTTP 403).']);
   assert.equal(result.calls, 1);
   assert.equal(result.orgCalls, 1);
 });
